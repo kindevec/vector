@@ -1,4 +1,3 @@
-import './home.css';
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useInView } from 'motion/react';
@@ -26,7 +25,7 @@ interface HomePageProps {
   onOpenDiagnostic: (defaultLine?: string) => void;
 }
 
-const PILLAR_ICONS: Record<'estrategia' | 'operaciones' | 'innovacion', typeof Network> = {
+const PILLAR_ICONS: Record<'estrategia' | 'operaciones' | 'innovacion', React.ComponentType<{ className?: string }>> = {
   estrategia: Network,
   operaciones: Settings,
   innovacion: Cpu,
@@ -86,39 +85,287 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenDiagnostic }) => {
   };
 
   return (
-    <div className="vector-home">
-      <section id="inicio" className="vh-cover">
-        <div className="vh-intro">
-          <p className="vh-kicker">Consultoría estratégica empresarial</p>
-          <h1>El arte de tomar <em>decisiones.</em></h1>
-          <p className="vh-deck">Acompañamos a empresarios y directorios a definir su rumbo, fortalecer su gobierno corporativo y llevar la estrategia a la operación.</p>
-          <div className="vh-actions">
-            <button onClick={() => onOpenDiagnostic('Diagnóstico Ejecutivo 360°')}>Solicitar diagnóstico <ArrowUpRight size={17} /></button>
-            <Link to="/consultoria">Explorar consultoría <ArrowRight size={16} /></Link>
+    <div className="w-full bg-white">
+      {/* =====================================================================
+          1. HERO SECTION CON ARQUITECTURA LUMINOSA Y MÁSCARAS GEOMÉTRICAS
+         ===================================================================== */}
+      <section
+        id="inicio"
+        className="relative pt-14 sm:pt-20 lg:pt-24 pb-40 sm:pb-44 lg:pb-48 overflow-hidden"
+        style={{
+          background:
+            'linear-gradient(118deg, #081836 0%, #0D2450 48%, #163774 100%)',
+        }}
+      >
+        {/* Fondo arquitectónico luminoso a la derecha */}
+        <div className="absolute inset-0 pointer-events-none select-none overflow-hidden">
+          <div className="absolute -top-24 right-0 w-[68%] h-[78%] bg-sky-400/20 blur-[110px] rounded-full" />
+          <div className="absolute top-1/3 left-1/4 w-96 h-96 bg-[#D4AF37]/10 blur-[120px] rounded-full" />
+
+          <div className="hidden md:block absolute top-0 right-0 w-[58%] lg:w-[52%] h-[68%] hero-sky-mask overflow-hidden">
+            <img
+              src={HERO_MEDIA.skylineBackdrop}
+              alt="Arquitectura corporativa moderna de rascacielos iluminados"
+              referrerPolicy="no-referrer"
+              className="w-full h-full object-cover object-center opacity-75 scale-105"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#0C224B] via-[#132C5E]/55 to-sky-900/25" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0D234D] via-transparent to-[#091A3B]/50" />
+            <div className="absolute inset-y-0 left-0 w-full border-l-2 border-[#E2C05B]/40 transform -skew-x-[10deg] origin-top-left" />
+          </div>
+
+          <svg
+            className="absolute inset-0 w-full h-full opacity-20"
+            xmlns="http://www.w3.org/2000/svg"
+            preserveAspectRatio="none"
+          >
+            <line
+              x1="0"
+              y1="62%"
+              x2="100%"
+              y2="34%"
+              stroke="#D4AF37"
+              strokeWidth="0.75"
+            />
+            <line
+              x1="12%"
+              y1="100%"
+              x2="46%"
+              y2="0"
+              stroke="#93C5FD"
+              strokeWidth="0.6"
+            />
+          </svg>
+        </div>
+
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          {/* BLOQUE SUPERIOR DEL HERO */}
+          <motion.div
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45 }}
+            className="max-w-3xl"
+          >
+            <p className="inline-block text-[11px] sm:text-xs font-semibold tracking-[0.16em] text-[#F0D98C] uppercase mb-5 border border-[#E2C05B]/45 bg-[#07142C]/55 px-4 py-1.5 rounded-full backdrop-blur-md">
+              Firma de Consultoría Estratégica · Eficiencia Operacional · Transformación
+            </p>
+
+            <h1 className="font-serif text-4xl sm:text-5xl lg:text-[3.65rem] font-bold text-white leading-[1.1] tracking-tight mb-5">
+              TRANSFORMACIÓN ESTRATÉGICA QUE ACELERA SU NEGOCIO.
+            </h1>
+
+            <p className="text-lg sm:text-xl lg:text-2xl font-medium text-sky-100/95 leading-snug mb-4">
+              Estrategia, Eficiencia y Gobierno Corporativo para Líderes Empresariales.
+            </p>
+
+            <p className="text-sm sm:text-base text-slate-300 max-w-2xl leading-relaxed mb-8">
+              Acompañamos a empresarios, directores y juntas directivas en la evolución
+              integral de sus organizaciones, articulando estrategia, operaciones,
+              innovación, tecnología y asesoramiento especializado.
+            </p>
+
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+              <button
+                type="button"
+                onClick={() => onOpenDiagnostic('Diagnóstico Ejecutivo 360°')}
+                className="btn-gold px-7 py-3.5 rounded-lg text-sm sm:text-base font-semibold shadow-gold-glow inline-flex items-center justify-center gap-2.5 cursor-pointer"
+              >
+                <span>Solicitar Diagnóstico</span>
+                <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+              </button>
+
+              <Link
+                to="/consultoria"
+                className="px-7 py-3.5 rounded-lg text-sm sm:text-base font-semibold text-white border border-[#E2C05B]/75 bg-[#07142C]/40 hover:bg-[#D4AF37]/15 hover:border-[#F0D98C] backdrop-blur-sm transition-all inline-flex items-center justify-center gap-2"
+              >
+                <span>Explorar Líneas de Consultoría</span>
+                <ArrowUpRight
+                  className="w-4 h-4 text-[#E2C05B] shrink-0"
+                  aria-hidden="true"
+                />
+              </Link>
+            </div>
+          </motion.div>
+
+          {/* ===================================================================
+              MOSAICO DE MÁSCARAS GEOMÉTRICAS DIAGONALES + KPIs FLOTANTES
+             =================================================================== */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.12 }}
+            className="relative mt-14 lg:mt-16"
+          >
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-0 items-center">
+              {/* COLUMNA IZQUIERDA (2 paneles apilados) */}
+              <div className="lg:col-span-4 grid grid-cols-2 lg:grid-cols-1 gap-4 lg:gap-3.5 lg:-mr-6 z-10">
+                <div className="gold-mask-frame slant-left-top h-44 sm:h-48 lg:h-[186px]">
+                  <div className="gold-mask-inner slant-left-top group">
+                    <img
+                      src={HERO_MEDIA.strategySession}
+                      alt="Sesión de planificación estratégica con directivos"
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#07142C]/80 via-transparent to-transparent" />
+                    <span className="absolute bottom-2.5 left-5 text-[11px] font-medium tracking-wider uppercase text-[#F0D98C] bg-[#07142C]/70 px-2.5 py-0.5 rounded backdrop-blur-sm">
+                      Planificación C-Level
+                    </span>
+                  </div>
+                </div>
+
+                <div className="gold-mask-frame slant-left-bottom h-44 sm:h-48 lg:h-[168px] lg:-ml-4">
+                  <div className="gold-mask-inner slant-left-bottom group">
+                    <img
+                      src={HERO_MEDIA.governanceMeeting}
+                      alt="Reunión ejecutiva de eficiencia operacional"
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#07142C]/80 via-transparent to-transparent" />
+                    <span className="absolute bottom-2.5 left-6 text-[11px] font-medium tracking-wider uppercase text-sky-100 bg-[#07142C]/70 px-2.5 py-0.5 rounded backdrop-blur-sm">
+                      Gobierno Corporativo
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              {/* COLUMNA CENTRAL DESTACADA: Gabriela Barragán */}
+              <div className="lg:col-span-5 relative z-20 lg:-mx-3">
+                <div className="gold-mask-frame slant-center-hero h-[340px] sm:h-[400px] lg:h-[388px] shadow-2xl">
+                  <div className="gold-mask-inner slant-center-hero group bg-white">
+                    <img
+                      src={HERO_MEDIA.gabrielaPortrait}
+                      alt="Gabriela Barragán, Socia Principal de VECTOR"
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-cover object-top scale-[1.08] origin-top transition-transform duration-700 group-hover:scale-[1.12]"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#07142C]/85 via-[#0B1F44]/10 to-transparent" />
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => onOpenDiagnostic('Estrategia & Gobierno')}
+                  className="glass-kpi absolute bottom-4 left-4 sm:left-6 lg:left-10 px-4 py-2.5 rounded-xl flex items-center gap-3 text-left hover:border-[#F0D98C] transition-all group cursor-pointer"
+                >
+                  <span className="w-9 h-9 rounded-full bg-[#D4AF37]/20 border border-[#E2C05B]/70 flex items-center justify-center text-[#F0D98C] font-serif font-bold text-sm shrink-0">
+                    GB
+                  </span>
+                  <div>
+                    <p className="text-white font-semibold text-sm leading-tight group-hover:text-[#F0D98C] transition-colors">
+                      Gabriela Barragán
+                    </p>
+                    <p className="text-[11px] text-[#F0D98C]/95 tracking-wide">
+                      Socia Principal · Dirección Estratégica
+                    </p>
+                  </div>
+                </button>
+
+                <div className="glass-kpi absolute top-5 right-4 sm:right-6 lg:-right-6 px-4 py-2.5 rounded-xl flex items-center gap-3 z-30">
+                  <span className="text-2xl sm:text-[26px] font-bold text-[#E2C05B] leading-none tabular-nums">
+                    +42%
+                  </span>
+                  <span className="text-[11px] text-slate-100 leading-tight font-medium">
+                    Eficiencia
+                    <br />
+                    Operativa
+                  </span>
+                </div>
+              </div>
+
+              {/* COLUMNA DERECHA: Skyline corporativo + KPIs */}
+              <div className="lg:col-span-3 relative lg:-ml-6 z-10">
+                <div className="gold-mask-frame slant-right-hero h-56 sm:h-64 lg:h-[364px]">
+                  <div className="gold-mask-inner slant-right-hero group">
+                    <img
+                      src={HERO_MEDIA.financialDistrict}
+                      alt="Distrito financiero y expansión corporativa"
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#07142C]/90 via-[#0B1F44]/25 to-sky-900/20" />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-2.5 absolute bottom-4 left-4 right-4 lg:left-7 lg:right-5 z-20">
+                  <div className="glass-kpi rounded-xl px-3 py-2.5 text-center">
+                    <p className="text-lg sm:text-xl font-bold text-white leading-none tabular-nums">
+                      150<span className="text-[#E2C05B]">+</span>
+                    </p>
+                    <p className="text-[10px] text-slate-200 mt-1 leading-tight">
+                      Empresas Transformadas
+                    </p>
+                  </div>
+                  <div className="glass-kpi rounded-xl px-3 py-2.5 text-center">
+                    <p className="text-lg sm:text-xl font-bold text-white leading-none tabular-nums">
+                      96<span className="text-[#E2C05B]">%</span>
+                    </p>
+                    <p className="text-[10px] text-slate-200 mt-1 leading-tight">
+                      Retención B2B
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          2. TRES PILARES DE IMPACTO (SUPERPUESTOS ENTRE HERO Y SECCIÓN BLANCA)
+         ===================================================================== */}
+      <section
+        id="pilares"
+        aria-label="Líneas de Consultoría"
+        className="relative z-20 -mt-28 sm:-mt-32 pb-16 sm:pb-20"
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-7">
+            {CONSULTING_LINES.map((line, index) => {
+              const Icon = PILLAR_ICONS[line.id];
+              return (
+                <motion.article
+                  key={line.id}
+                  initial={{ opacity: 0, y: 15 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-40px' }}
+                  transition={{ duration: 0.4, delay: index * 0.08 }}
+                  className="group relative bg-[#0F254E] hover:bg-[#132C5E] rounded-2xl p-7 lg:p-8 border border-[#D4AF37]/35 hover:border-[#E2C05B] shadow-executive transition-all duration-300 hover:-translate-y-1.5 overflow-hidden flex flex-col justify-between"
+                >
+                  <div className="absolute top-0 left-0 right-0 h-1 gold-line-top" />
+                  <div>
+                    <div className="w-14 h-14 rounded-xl bg-[#07142C]/70 border border-[#D4AF37]/40 flex items-center justify-center mb-6 group-hover:scale-105 group-hover:border-[#E2C05B] transition-all">
+                      <Icon className="w-7 h-7 text-[#E2C05B]" aria-hidden="true" />
+                    </div>
+                    <h2 className="text-xl font-bold text-white mb-2.5 group-hover:text-[#F0D98C] transition-colors">
+                      {line.title}
+                    </h2>
+                    <p className="text-sm text-slate-300 leading-relaxed mb-6">
+                      {line.description}
+                    </p>
+                  </div>
+
+                  <Link
+                    to={`/consultoria?linea=${line.id}`}
+                    className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#E2C05B] hover:text-[#F0D98C] transition-colors"
+                  >
+                    <span>Explorar alcance y entregables</span>
+                    <ArrowRight
+                      className="w-4 h-4 transition-transform group-hover:translate-x-1"
+                      aria-hidden="true"
+                    />
+                  </Link>
+                </motion.article>
+              );
+            })}
           </div>
         </div>
-        <figure className="vh-portrait">
-          <img src={HERO_MEDIA.gabrielaPortrait} alt="Gabriela Barragán" width="640" height="640" fetchPriority="high" />
-          <figcaption><div><span>Socia directora</span><strong>Gabriela Barragán</strong></div>
-            <Link aria-label="Conocer a Gabriela Barragán y a la firma" to="/la-firma"><ArrowUpRight /></Link>
-          </figcaption>
-        </figure>
       </section>
-      <section id="pilares" className="vh-practices" aria-label="Líneas de consultoría">
-        <div className="vh-practice-grid">
-          {CONSULTING_LINES.map((line) => {
-            const Icon = PILLAR_ICONS[line.id];
-            return (
-              <Link key={line.id} to={`/consultoria?linea=${line.id}`} className="vh-practice">
-                <Icon size={24} strokeWidth={1.3} aria-hidden="true" />
-                <h2>{line.title}</h2>
-                <p>{line.description}</p>
-                <span>Ver consultoría <ArrowRight size={16} /></span>
-              </Link>
-            );
-          })}
-        </div>
-      </section>
+
+      {/* =====================================================================
+          3. TRAYECTORIA Y RESULTADOS DE ALTO IMPACTO (FONDO BLANCO)
+         ===================================================================== */}
       <section id="resultados" className="py-14 sm:py-20 lg:py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">

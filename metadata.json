@@ -1,0 +1,6 @@
+{
+  "name": "VECTOR — Consultoría Estratégica B2B",
+  "description": "Firma de consultoría estratégica, eficiencia operacional y transformación empresarial para líderes corporativos y juntas directivas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -99,7 +99,7 @@ export const HERO_MEDIA = {
     'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=800&q=80',
   governanceMeeting:
     'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=800&q=80',
-  gabrielaPortrait: '/assets/aistudio/image_cd711143.png',
+  gabrielaPortrait: '/assets/aistudio/gabriela-barragan-1280.webp',
   financialDistrict:
     'https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=900&q=80',
   boardroom:
@@ -199,7 +199,7 @@ export const FOUNDING_PARTNERS: FoundingPartner[] = [
     isQuote: true,
     experience: '+18 años trayectoria',
     experienceYears: 18,
-    imageUrl: '/assets/aistudio/image_cd711143.png',
+    imageUrl: '/assets/aistudio/gabriela-barragan-1280.webp',
     consultingLine: 'Estrategia & Gobierno',
     fullBio: [
       'Gabriela Barragán lidera la práctica de Estrategia Corporativa y Gobierno Empresarial de VECTOR. Durante casi dos décadas ha asesorado directamente a presidentes ejecutivos, directorios y grupos empresariales familiares en procesos de expansión regional, reestructuración societaria y aceleración comercial.',

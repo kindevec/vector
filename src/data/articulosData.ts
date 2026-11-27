@@ -59,7 +59,7 @@ export const ARTICLES_CATALOG: ArticleFullEntry[] = [
     impactTag: 'Caso Industrial · +43% EBITDA en 14 meses',
     author: 'Gabriela Barragán',
     authorRole: 'Socia Directora · Estrategia y Gobierno',
-    authorImage: '/assets/aistudio/image_cd711143.png',
+    authorImage: '/assets/aistudio/gabriela-barragan-1280.webp',
     coverImage:
       'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1200&q=85',
     coverAlt: 'Directorio ejecutivo analizando gobierno corporativo en sala de juntas',
@@ -251,7 +251,7 @@ export const ARTICLES_CATALOG: ArticleFullEntry[] = [
     impactTag: 'Caso Exportador · 3 mercados nuevos rentables',
     author: 'Gabriela Barragán',
     authorRole: 'Socia Directora · Estrategia y Gobierno',
-    authorImage: '/assets/aistudio/image_cd711143.png',
+    authorImage: '/assets/aistudio/gabriela-barragan-1280.webp',
     coverImage:
       'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80',
     coverAlt: 'Torre financiera simbolizando expansión regional corporativa',
